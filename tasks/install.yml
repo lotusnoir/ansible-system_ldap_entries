@@ -4,7 +4,7 @@
     msg:
       - "server_uri: {{ ldap_entries_server_uri }}"
       - "bind_dn: {{ ldap_entries_bind_dn }}"
-      - "bind_pw: {{ ldap_entries_bind_pw }}"
+      - "bind_pw: {{ 'defined' if ldap_entries_bind_pw | length > 0 else 'empty' }}"
       - "start_tls: {{ ldap_entries_start_tls }}"
       - "validate_certs: {{ ldap_entries_validate_certs }}"
       - "dn: cn={{ ldap_entries_vm_name }},{{ ldap_entries_dn_suffix }}"
