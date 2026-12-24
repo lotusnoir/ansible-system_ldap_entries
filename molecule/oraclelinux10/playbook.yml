@@ -24,3 +24,6 @@
         ldap_entries_bind_pw: "molecule"
         ldap_entries_start_tls: false
         ldap_entries_vm_name: "moleculevm"
+        ldap_entries_users_common:
+          cn=titi.momo,ou=users,dc=test,dc=fr: tmo
+          cn=xi.tutu,ou=users,dc=test,dc=fr: xtu

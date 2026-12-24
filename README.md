@@ -31,6 +31,18 @@ none
 | OracleLinux | 8, 9, 10 |
 | RedHat | 8, 9, 10 |
 
+## Benchmark
+
+Mean time spent in the role during its CI tests, in a container. The second run has nothing to change.
+
+| Distribution | First run | Second run | Tests |
+|--------------|----------:|-----------:|------:|
+| debian11 | 12.6 s | 14.3 s | 1 |
+| debian12 | 16.3 s | 15.3 s | 1 |
+| debian13 | 16.5 s | 16.8 s | 1 |
+| oraclelinux8 | 13.3 s | 13.4 s | 1 |
+| **Mean** | **14.7 s** | **15.0 s** | 4 |
+
 ## Role variables
 
 See [variables](/defaults/main.yml) for the full list with raw defaults.
@@ -53,9 +65,9 @@ See [variables](/defaults/main.yml) for the full list with raw defaults.
 | `ldap_entries_dn_suffix` | `ou=apps,dc=test,dc=fr` | Parent DN of the host entry. |
 | `ldap_entries_vm_name` | `{{ inventory_hostname }}` | CN of the host entry. |
 | `ldap_entries_fw` | `cn=firewall,dc=test,dc=fr` | DN of the firewall account. |
-| `ldap_entries_users` | merge of `_common`, `_group` and `_host` | Dict of user DN to uid. Built from `ldap_entries_users_common`, `ldap_entries_users_group` and `ldap_entries_users_host`. |
+| `ldap_entries_users` | merge of `_common`, `_group` and `_host` | Dict of user DN to uid (empty by default). Built from `ldap_entries_users_common`, `ldap_entries_users_group` and `ldap_entries_users_host`. |
 | `ldap_entries_delete` | `false` | Delete the entries instead of creating them. |
-| `debug_exec` | `false` | Print the LDAP parameters, **including the bind password in clear text**. |
+| `debug_exec` | `false` | Print the LDAP parameters. The bind password is never displayed. |
 
 ## Examples
 
